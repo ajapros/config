@@ -23,4 +23,22 @@
 	<artifactId>cconfig-parent</artifactId>
 	<name>Chenile config</name>
 	<description>Chenile Configuration Management</description>
+	<profiles>
+		<profile>
+			<id>central-release-exclusions</id>
+			<activation><property><name>performRelease</name><value>true</value></property></activation>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.sonatype.central</groupId>
+						<artifactId>central-publishing-maven-plugin</artifactId>
+						<configuration>
+							<!-- This module contains tests only, with no library sources or Javadocs. -->
+							<excludeArtifacts><excludeArtifact>cconfig-tests</excludeArtifact></excludeArtifacts>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+	</profiles>
 </project>
