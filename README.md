@@ -156,6 +156,16 @@ List<MyPojo> listValue = cconfigClient.value(
 
 If the requested type does not match the stored config shape, the client fails fast with a configuration exception.
 
+## Order Of DB Overrides
+Matching rows are applied from the least to the most specific, the same order as the classpath layers:
+
+1. global rows (`customAttribute` and `trajectoryId` both `__GLOBAL__`)
+2. rows for the custom attribute (tenant)
+3. rows for the trajectory
+4. rows for both the custom attribute and the trajectory
+
+When two rows set the same key or path, the more specific one wins, whatever order the database returns them in.
+
 ## JSON Object And Array Overrides From DB
 DB overrides are stored as strings, but when they contain JSON they are parsed back into structured values.
 
