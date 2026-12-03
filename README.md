@@ -166,6 +166,9 @@ Matching rows are applied from the least to the most specific, the same order as
 
 When two rows set the same key or path, the more specific one wins, whatever order the database returns them in.
 
+A row saved through `POST /cconfig` without a `customAttribute` or `trajectoryId` is stored with `__GLOBAL__`, so it
+applies to every tenant and trajectory.
+
 ## JSON Object And Array Overrides From DB
 DB overrides are stored as strings, but when they contain JSON they are parsed back into structured values.
 
